@@ -311,6 +311,14 @@ void PVGUI_Module::initialize( CAM_Application* app )
   QShortcut *ctrlSpace = new QShortcut(Qt::CTRL + Qt::Key_Space, aDesktop);
   QObject::connect(ctrlSpace, SIGNAL(activated()),
     pqApplicationCore::instance(), SLOT(quickLaunch()));
+#ifdef __APPLE__
+  // macOS: Qt::CTRL is the Command key and Command+Space is taken by
+  // Spotlight (Control+Space switches the input source): the quick launch
+  // is also bound to Option+Space.
+  QShortcut *altSpace = new QShortcut(Qt::ALT + Qt::Key_Space, aDesktop);
+  QObject::connect(altSpace, SIGNAL(activated()),
+    pqApplicationCore::instance(), SLOT(quickLaunch()));
+#endif
 
   // Find Plugin Dock Widgets
   QList<QDockWidget*> currentDocks = aDesktop->findChildren<QDockWidget*>();
